@@ -1,17 +1,13 @@
-#pip install python-telegram-bot
-import telegram 
+import os
 
 import requests
+from telegram.ext import CommandHandler, Updater
 
-import json
+token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+if not token:
+    raise SystemExit("Set TELEGRAM_BOT_TOKEN before starting the bot.")
 
-from telegram.bot import Bot 
-
-bot = telegram.Bot(token='5923635818:AAFsDcVUx60nuzx6wHiDUJzst5F0xbwpdB0') #Replace TOKEN with your token string
-
-from telegram.ext import Updater, CommandHandler, MessageHandler, Filters
-
-updater = Updater(token='5923635818:AAFsDcVUx60nuzx6wHiDUJzst5F0xbwpdB0', use_context=True) #Replace TOKEN with your token string
+updater = Updater(token=token, use_context=True)
 dispatcher = updater.dispatcher
 
 
@@ -58,7 +54,7 @@ dispatcher.add_handler(electronic_summary_handler)
 
 # For Commands 
 def fnc1(update, context):
-    bot.send_message(
+    context.bot.send_message(
         chat_id=update.effective_chat.id,
         text="Welcome to the www.praveensingampalli.com ",
         )
@@ -67,7 +63,7 @@ dispatcher.add_handler (start_value2)
 
 #adding more Command
 def fnc2(update, context):
-    bot.send_message(
+    context.bot.send_message(
         chat_id=update.effective_chat.id,
         text="tutorial link: wwww.youtube.com/praveensingampalli ",
         )
