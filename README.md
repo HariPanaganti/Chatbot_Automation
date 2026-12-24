@@ -1,33 +1,17 @@
-# Chatbot_Automation
+# Chatbot Automation
 
-FOR TELEGRAM BOT
+Two independent examples show how a chat message triggers code. Telegram uses explicit commands. Slack uses Hubot listeners that react to messages and events.
 
-Step 1 - Clone this repository Step 2 - Replace the bot token in line number 10 and 14 Step 3 - Install module of Python
+## Telegram
 
-pip3 install python-telegram-bot pip3 install requests pip3 install telegram
+[TelegramBot.py](Telegram_bot/TelegramBot.py) registers Python command handlers. Try tracing `/hello` first to see how the bot sends a greeting to the current chat. The `/summary` and `/electronic` handlers call external APIs and send back global statistics or product data. The script also registers `/start` and `/youtube`.
 
-Step 4 - python3 TelegramBot.py
+Before running the example, replace the embedded credential handling with a local secret or environment variable. Use a fresh token and keep it out of Git. Check compatibility with the older `Updater` and `Filters` interfaces and verify the external APIs are still available.
 
-Step 5 - Go to your bot in telegram and give the first command /hello
+## Slack
 
-FOR SLACK BOT
+- [Message handling](Slackbot/scripts/functions.js) shows how a greeting gets a reply and how a Kubernetes mention sends a message to the devops channel.
+- [Away status](Slackbot/scripts/user-away.js) tracks short messages such as `brb` in memory.
+- [Reactions](Slackbot/scripts/handle-reaction.js) shows how Hubot interprets reaction events.
 
-Step 1- install Slack app
-
-Step 2 - Go to APPS in slack and search for HUBOT [ Hubot is an app given by slack ]
-
-Step 3 - Give the name to bot and save the token
-
-Step 4 - Install node in your laptop
-
-Step 5 - Execute the commands from slides
-
-Step 6 - npm install -g yo generator-hubot
-
-Step 7 - yo hubot
-
-Add your values --> EMAIL ID / ADAPTER -> slack / Botname/desc - your bot name in salck
-
-Step 8 - Hit the below command to start your bot
-
-HUBOT_SLACK_TOKEN= ./bin/hubot --adapter slack
+Review the [Node dependencies](Slackbot/package.json) and Slack adapter before use. With a compatible setup, set `HUBOT_SLACK_TOKEN` in the local environment and run `./bin/hubot --adapter slack` from [Slackbot](Slackbot/).
